@@ -98,6 +98,45 @@
       margin: 0;
       background: var(--bg);
       padding-bottom: 70px;
+      overflow-x: hidden;
+    }
+
+    /* Initial Hero Load Animation */
+    @keyframes heroFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Scroll-Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: var(--reveal-delay, 0ms);
+      will-change: opacity, transform;
+    }
+
+    .reveal-from-left {
+      transform: translateX(-28px);
+    }
+
+    .reveal-from-right {
+      transform: translateX(28px);
+    }
+
+    .reveal-fade-up {
+      transform: translateY(22px);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translate(0, 0);
     }
 
     /* Dark Brand Header matching your black & orange logo */
@@ -124,6 +163,7 @@
       margin-bottom: 1.25rem;
       overflow: hidden;
       box-shadow: 0 6px 24px rgba(255, 106, 0, 0.3);
+      animation: heroFadeIn 0.6s ease-out both;
     }
 
     .logo-container img {
@@ -137,12 +177,14 @@
       font-size: var(--fs-h1);
       color: #ffffff;
       letter-spacing: -0.02em;
+      animation: heroFadeIn 0.6s ease-out 0.1s both;
     }
 
     header p {
       margin: 0.4rem 0 0 0;
       color: #d6dde6;
       font-size: 1.2rem;
+      animation: heroFadeIn 0.6s ease-out 0.2s both;
     }
 
     /* Clean Crisp Navigation Bar */
@@ -232,7 +274,8 @@
       border-radius: var(--radius);
       border: 1px solid var(--border-color);
       box-shadow: var(--shadow-sm);
-      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease,
+                  opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1);
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
@@ -241,7 +284,7 @@
     .card:hover, .box:hover {
       border-color: var(--brand-orange);
       box-shadow: var(--shadow-md);
-      transform: translateY(-2px);
+      transform: translateY(-3px);
     }
 
     .box {
@@ -527,6 +570,15 @@
       text-decoration: underline;
     }
 
+    @media (prefers-reduced-motion: reduce) {
+      .logo-container, header h1, header p, .reveal {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+
     @media (max-width: 768px) {
       :root {
         --fs-h1: 1.85rem;
@@ -569,14 +621,14 @@
       <h2>High-End Residential &amp; Commercial Plumbing in San Luis Obispo County</h2>
       <p>Omega Plumbing Services delivers reliable solutions for high-end residential projects, custom kitchen and bath remodels, ADUs, small repairs, and light commercial plumbing across San Luis Obispo, Morro Bay, Los Osos, Cayucos, and Cambria. Family-owned and operated with over 32 years of hands-on plumbing experience.</p>
 
-      <div class="grid highlights">
-        <div class="box"><strong>32+ Years</strong><div>Trade Experience</div></div>
-        <div class="box"><strong>#1005092</strong><div>CA Lic. C-36</div></div>
-        <div class="box"><strong>100%</strong><div>Family Owned</div></div>
+      <div class="grid highlights" data-stagger="110">
+        <div class="box reveal reveal-fade-up"><strong>32+ Years</strong><div>Trade Experience</div></div>
+        <div class="box reveal reveal-fade-up"><strong>#1005092</strong><div>CA Lic. C-36</div></div>
+        <div class="box reveal reveal-fade-up"><strong>100%</strong><div>Family Owned</div></div>
       </div>
     </section>
 
-    <section id="promise">
+    <section id="promise" class="reveal reveal-from-right">
       <div class="promise-banner">
         <div class="promise-header">
           <span class="promise-badge">The Omega Standard</span>
@@ -584,18 +636,18 @@
           <p>When you hire Omega Plumbing Services, you never deal with call centers, commissioned salespeople, or rotating subcontractors.</p>
         </div>
 
-        <div class="promise-grid">
-          <div class="promise-item">
+        <div class="promise-grid" data-stagger="120">
+          <div class="promise-item reveal reveal-fade-up">
             <h3>Family-Run &amp; Operated</h3>
             <p>As a local, family-operated business rooted in Morro Bay, our reputation is built on personal integrity, honest communication, and treating your home with care.</p>
           </div>
 
-          <div class="promise-item">
+          <div class="promise-item reveal reveal-fade-up">
             <h3>The Plumber Who Answers Does the Work</h3>
             <p>The person you speak with on the phone is the same licensed plumber who arrives at your door, diagnoses the issue, and completes the installation from start to finish.</p>
           </div>
 
-          <div class="promise-item">
+          <div class="promise-item reveal reveal-fade-up">
             <h3>Morro Bay &amp; Cayucos Neighbor Discount</h3>
             <p>Because we are based right here on the coast, reduced travel time means lower overhead—and we pass those savings directly to Morro Bay and Cayucos residents with a local neighbor discount.</p>
           </div>
@@ -607,7 +659,7 @@
       </div>
     </section>
 
-    <section id="about">
+    <section id="about" class="reveal reveal-from-left">
       <h2>About Us</h2>
       <div class="card about-card">
         <div class="about-logo">
@@ -621,18 +673,18 @@
     </section>
 
     <section id="work">
-      <h2>On the Job &amp; Recent Projects</h2>
-      <p>We document our work, custom builds, and job-site details across San Luis Obispo County regularly on Instagram and YouTube.</p>
+      <h2 class="reveal reveal-fade-up">On the Job &amp; Recent Projects</h2>
+      <p class="reveal reveal-fade-up">We document our work, custom builds, and job-site details across San Luis Obispo County regularly on Instagram and YouTube.</p>
       
       <div class="grid social-grid">
-        <div class="card social-card">
+        <div class="card social-card reveal reveal-from-left">
           <h3>📸 Instagram Showcase</h3>
           <p>Check out our latest job-site photos, high-end residential trim, custom manifolds, and rough-in work.</p>
           <strong>@ops_805</strong>
           <a href="https://www.instagram.com/ops_805/" target="_blank" rel="noopener noreferrer" class="btn">View Instagram Feed</a>
         </div>
 
-        <div class="card social-card">
+        <div class="card social-card reveal reveal-from-right">
           <h3>🎥 YouTube Channel</h3>
           <p>Watch video walkthroughs, job-site technical breakdowns, and plumbing craftsmanship highlights.</p>
           <strong>@omegaplumbing</strong>
@@ -642,32 +694,32 @@
     </section>
 
     <section id="services">
-      <h2>Plumbing Services</h2>
-      <div class="grid services" role="list">
-        <div class="card" role="listitem">
+      <h2 class="reveal reveal-fade-up">Plumbing Services</h2>
+      <div class="grid services" role="list" data-stagger="90">
+        <div class="card reveal reveal-fade-up" role="listitem">
           <h3>Small Service &amp; Repairs</h3>
           <p>Leak detection and pipe repairs, faucet and toilet replacements, water heater service and tankless upgrades, shutoff valves, and everyday residential plumbing fixes.</p>
         </div>
-        <div class="card" role="listitem">
+        <div class="card reveal reveal-fade-up" role="listitem">
           <h3>High-End Residential &amp; ADU</h3>
           <p>Custom home plumbing installations, new ADU rough-in and trim, architectural fixture setups, copper and PEX repipes, and complex residential layouts.</p>
         </div>
-        <div class="card" role="listitem">
+        <div class="card reveal reveal-fade-up" role="listitem">
           <h3>Remodels &amp; Light Commercial</h3>
           <p>Custom kitchen and bathroom remodeling, shower valve systems, light commercial plumbing, and tenant improvement projects across San Luis Obispo County.</p>
         </div>
-        <div class="card" role="listitem">
+        <div class="card reveal reveal-fade-up" role="listitem">
           <h3>Project-Based Service</h3>
           <p>Dedicated on-site plumbing coordination and support for our active general contractors, remodelers, and construction clients.</p>
         </div>
-        <div class="card" role="listitem">
+        <div class="card reveal reveal-fade-up" role="listitem">
           <h3>Appointments &amp; Referrals</h3>
           <p>Schedule a consultation directly or coordinate through your primary general contractor, architect, or interior designer.</p>
         </div>
       </div>
     </section>
 
-    <section id="contact">
+    <section id="contact" class="reveal reveal-fade-up">
       <h2>Contact Us</h2>
       <div class="card">
         <div class="contact-grid">
@@ -727,6 +779,60 @@
       <a href="https://www.youtube.com/@omegaplumbing" target="_blank" rel="noopener noreferrer">YouTube</a>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      // Apply stagger delays to grouped cards
+      document.querySelectorAll('[data-stagger]').forEach(function (group) {
+        var step = parseInt(group.getAttribute('data-stagger'), 10) || 100;
+        group.querySelectorAll('.reveal').forEach(function (item, idx) {
+          item.style.setProperty('--reveal-delay', (idx * step) + 'ms');
+        });
+      });
+
+      var reveals = document.querySelectorAll('.reveal');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+        reveals.forEach(function (el) { el.classList.add('is-visible'); });
+      } else {
+        var revealObserver = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                // Clear delay after entrance so hover transitions stay snappy
+                setTimeout(function () {
+                  entry.target.style.removeProperty('--reveal-delay');
+                }, 900);
+                revealObserver.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -35px 0px' }
+        );
+        reveals.forEach(function (el) { revealObserver.observe(el); });
+      }
+
+      // Active navigation link highlighting on scroll
+      var sections = document.querySelectorAll('main section[id]');
+      var navLinks = document.querySelectorAll('nav a');
+      if ('IntersectionObserver' in window && sections.length && navLinks.length) {
+        var navObserver = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                var id = entry.target.getAttribute('id');
+                navLinks.forEach(function (link) {
+                  link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+                });
+              }
+            });
+          },
+          { rootMargin: '-35% 0px -55% 0px' }
+        );
+        sections.forEach(function (sec) { navObserver.observe(sec); });
+      }
+    })();
+  </script>
 
 </body>
 </html>
