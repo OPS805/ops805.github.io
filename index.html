@@ -251,6 +251,84 @@
       font-size: 1.1rem;
     }
 
+    /* Prominent Difference / Promise Banner */
+    .promise-banner {
+      background: linear-gradient(145deg, #17120e, #0c0c0c);
+      border: 2px solid var(--brand-orange);
+      border-radius: var(--radius);
+      padding: 2.75rem 2.5rem;
+      box-shadow: 0 12px 35px rgba(255, 106, 0, 0.14);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .promise-header {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 2.25rem;
+    }
+
+    .promise-badge {
+      display: inline-block;
+      background: rgba(255, 106, 0, 0.15);
+      color: var(--brand-orange);
+      border: 1px solid rgba(255, 106, 0, 0.45);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 0.85rem;
+    }
+
+    .promise-header h2 {
+      margin-bottom: 0.65rem;
+    }
+
+    .promise-header p {
+      margin: 0;
+      font-size: 1.15rem;
+      color: var(--text);
+    }
+
+    .promise-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .promise-item {
+      background: rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(255, 106, 0, 0.25);
+      border-left: 4px solid var(--brand-orange);
+      border-radius: 10px;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .promise-item h3 {
+      color: var(--brand-orange);
+      font-size: 1.3rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .promise-item p {
+      margin: 0;
+      font-size: 1.05rem;
+      line-height: 1.55;
+    }
+
+    .promise-cta {
+      text-align: center;
+      margin-top: 2rem;
+    }
+
+    .promise-cta .btn {
+      margin-top: 0;
+    }
+
     .about-card {
       display: flex;
       flex-direction: row;
@@ -438,6 +516,7 @@
       
       nav a { font-size: 0.95rem; padding: 0.4rem 0.6rem; }
       .box strong { font-size: 1.6rem; }
+      .promise-banner { padding: 2rem 1.35rem; }
       .about-card { flex-direction: column; text-align: center; }
       .about-logo { margin: 0 auto; }
       .btn { align-self: center; }
@@ -457,6 +536,7 @@
 
   <nav aria-label="Main navigation">
     <a href="#home" class="active">Home</a>
+    <a href="#promise">Our Promise</a>
     <a href="#about">About</a>
     <a href="#work">Our Work</a>
     <a href="#services">Services</a>
@@ -472,6 +552,37 @@
         <div class="box"><strong>32+ Years</strong><div>Trade Experience</div></div>
         <div class="box"><strong>#1005092</strong><div>CA Lic. C-36</div></div>
         <div class="box"><strong>100%</strong><div>Family Owned</div></div>
+      </div>
+    </section>
+
+    <section id="promise">
+      <div class="promise-banner">
+        <div class="promise-header">
+          <span class="promise-badge">The Omega Standard</span>
+          <h2>Direct Accountability &amp; Local Neighbor Savings</h2>
+          <p>When you hire Omega Plumbing Services, you never deal with call centers, commissioned salespeople, or rotating subcontractors.</p>
+        </div>
+
+        <div class="promise-grid">
+          <div class="promise-item">
+            <h3>Family-Run &amp; Operated</h3>
+            <p>As a local, family-operated business rooted in Morro Bay, our reputation is built on personal integrity, honest communication, and treating your home with care.</p>
+          </div>
+
+          <div class="promise-item">
+            <h3>The Plumber Who Answers Does the Work</h3>
+            <p>The person you speak with on the phone is the same licensed plumber who arrives at your door, diagnoses the issue, and completes the installation from start to finish.</p>
+          </div>
+
+          <div class="promise-item">
+            <h3>Morro Bay &amp; Cayucos Neighbor Discount</h3>
+            <p>Because we are based right here on the coast, reduced travel time means lower overhead—and we pass those savings directly to Morro Bay and Cayucos residents with a local neighbor discount.</p>
+          </div>
+        </div>
+
+        <div class="promise-cta">
+          <a href="tel:+18057763403" class="btn">Call (805) 776-3403 to Speak Directly With Your Plumber</a>
+        </div>
       </div>
     </section>
 
